@@ -169,16 +169,6 @@
       footer{padding:34px 18px 90px; color:var(--muted); font-size:16px; text-align:center;}
       footer .fname2{font-family:"Playfair Display", Georgia, serif; color:var(--gold-bright); font-weight:800; font-size:19px; display:block; margin-bottom:4px;}
 
-      /* Back to top */
-      #toTop{
-        position:fixed; right:16px; bottom:18px; z-index:60;
-        width:56px; height:56px; border-radius:50%;
-        background:var(--gold); color:#171106; border:2px solid #0b0a08;
-        font-size:24px; font-weight:900; line-height:1;
-        display:flex; align-items:center; justify-content:center;
-        box-shadow:0 6px 18px rgba(0,0,0,.5); cursor:pointer;
-      }
-      #toTop:hover{background:var(--gold-bright);}
     </style>
   </head>
   <body>
@@ -293,7 +283,6 @@
       </footer>
     </main>
 
-    <button id="toTop" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
 
     <script>
       (function () {
@@ -363,11 +352,6 @@
 
         dots[0].classList.add('on');
 
-        // Back to top
-        var toTop = document.getElementById('toTop');
-        toTop.addEventListener('click', function () {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
       })();
     </script>
   </body>
