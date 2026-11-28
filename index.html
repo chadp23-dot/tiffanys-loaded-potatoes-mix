@@ -183,8 +183,13 @@ form.orderform{background:var(--paper);border:3px solid var(--brown);border-radi
 footer{background:var(--espresso);color:var(--muted-dark);padding:28px 20px 56px;font-size:14.5px;border-top:1.5px solid #2b2b2b}
 footer p{max-width:620px;margin:0 auto;line-height:1.6}
 footer strong{color:#fdf6e9}
-.totop{position:fixed;right:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:50%;background:var(--caramel);color:#111111;border:3px solid var(--espresso);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.sig-backtop{position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:55; background:#d9a521; color:#111111; text-decoration:none; font-weight:800; writing-mode:vertical-rl; font-family:"Barlow Condensed",sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:14px; padding:14px 6px; border-radius:10px 0 0 10px; box-shadow:-3px 4px 14px rgba(7,30,66,.35); display:inline-flex; align-items:center; justify-content:center; width:30px; min-height:104px;}
+.sig-backtop:hover{background:#b8891a;}
+.sig-booknow{position:fixed; left:0; top:50%; transform:translateY(-50%); z-index:55; background:#d9a521; color:#111111; text-decoration:none; font-weight:800; writing-mode:vertical-rl; font-family:"Barlow Condensed",sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:14px; padding:14px 6px; border-radius:0 10px 10px 0; box-shadow:3px 4px 14px rgba(7,30,66,.35); display:inline-flex; align-items:center; justify-content:center; width:30px; min-height:104px;}
+.sig-booknow:hover{background:#b8891a;}
+.sig-tab-arrow{flex:none; width:15px; height:15px; margin-top:7px;}
+@media (max-width:900px){ .sig-booknow,.sig-backtop{width:26px; font-size:12px; min-height:92px; padding:12px 4px;} }
 </style>
 </head>
 <body id="top">
@@ -448,7 +453,6 @@ footer strong{color:#fdf6e9}
   </div>
 </footer>
 
-<a class="totop" href="#top" aria-label="Back to top">&uarr;</a>
 
 <script>
 (function(){
@@ -506,5 +510,7 @@ footer strong{color:#fdf6e9}
   });
 })();
 </script>
+<a class="sig-booknow" href="#order" aria-label="Order now, jump to the order section">Order Now <svg class="sig-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 14l7 7 7-7"/></svg></a>
+<a class="sig-backtop" href="#top" aria-label="Back to top">Back To Top <svg class="sig-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3"/><path d="M5 10l7-7 7 7"/></svg></a>
 </body>
 </html>
