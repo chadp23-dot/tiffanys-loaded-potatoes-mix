@@ -499,6 +499,19 @@
             '_captcha': 'false'
           };
 
+          // Held backup copies, so a pick is never lost if the email path has an off day.
+          var voteBackup = new URLSearchParams();
+          voteBackup.append('entry.1459182620', flavor.value);
+          voteBackup.append('entry.1543581519', name);
+          voteBackup.append('entry.97368097', phone);
+          var heldVote = fetch('https://docs.google.com/forms/d/e/1FAIpQLScDL4vFB5KxKwUOjFROuIYnPZd9t9CKQZa2pEp9x8VFIO5hBA/formResponse', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: voteBackup.toString() }).then(function () { return true; }).catch(function () { return false; });
+          var leadBackup = new URLSearchParams();
+          leadBackup.append('entry.352002762', "Tiffany's Flavor Signup");
+          leadBackup.append('entry.924682937', name);
+          leadBackup.append('entry.1775363810', phone);
+          leadBackup.append('entry.455960284', 'Flavor: ' + flavor.value + '\nHow Many Potatoes: ' + count.value + '\nBest Pickup Day: ' + day.value);
+          var heldLead = fetch('https://docs.google.com/forms/d/e/1FAIpQLSdEJhJ0q9ebuDiMkoEMeEXvPfKIYoY_2sV04X8zb50lu_VXyw/formResponse', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: leadBackup.toString() }).then(function () { return true; }).catch(function () { return false; });
+
           fetch('https://formsubmit.co/ajax/chadp23@gmail.com', {
             method: 'POST',
             headers: {
@@ -512,7 +525,9 @@
           }).then(function () {
             showSuccess();
           }).catch(function () {
-            showError();
+            Promise.all([heldVote, heldLead]).then(function (r) {
+              if (r[0] || r[1]) { showSuccess(); } else { showError(); }
+            });
           }).finally(function () {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Send My Pick';
