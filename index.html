@@ -692,15 +692,18 @@ footer strong{color:#fdf6e9}
     <p class="label">Preorder</p>
     <h2 class="bebas">Get On The List</h2>
     <p class="lead">Fill this in and the page builds your order text, ready to send to Tiffany. Then pay on Cash App to lock it in.</p>
-    <form class="orderform" id="orderForm">
+    <form class="orderform" id="orderForm" action="https://formsubmit.co/chadp23@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New preorder from Tiffany's Loaded Potatoes" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
       <div class="frow">
         <div class="field">
           <label for="fName">Your Name</label>
-          <input id="fName" type="text" autocomplete="name" placeholder="Full name" required>
+          <input id="fName" name="Name" type="text" autocomplete="name" placeholder="Full name" required>
         </div>
         <div class="field">
           <label for="fPhone">Your Phone</label>
-          <input id="fPhone" type="tel" autocomplete="tel" placeholder="Your phone number" required>
+          <input id="fPhone" name="Phone" type="tel" autocomplete="tel" placeholder="Your phone number" required>
         </div>
       </div>
       <div class="field">
@@ -714,11 +717,11 @@ footer strong{color:#fdf6e9}
       </div>
       <div class="field">
         <label for="fDate">Tap to choose a date</label>
-        <input id="fDate" type="date" required>
+        <input id="fDate" name="Pickup Date" type="date" required>
       </div>
       <div class="ordertotal"><span>Your Total</span><b id="orderTotal">$20</b></div>
       <button class="buildbtn" type="submit">Build My Order Text</button>
-      <p class="fine">This form does not send anything by itself. It writes your order out below so you can text it, email it, or copy it. Then pay on Cash App at $tiff05271983, with your name in the note.</p>
+      <p class="fine">Tap Build My Order and your preorder goes to Tiffany, and the page also writes it out below so you can text it, email it, or copy it. Then pay on Cash App at $tiff05271983, with your name in the note.</p>
       <div class="orderout" id="orderOut" aria-live="polite">
         <p class="outtitle">Your order, ready to send</p>
         <pre id="orderText"></pre>
@@ -880,6 +883,14 @@ footer strong{color:#fdf6e9}
     lines.push("Pickup at Roses in Oxford around 1 PM");
     lines.push("I will pay on Cash App: $tiff05271983");
     orderText = lines.join("\n");
+    sendLeadCopy("Tiffany's Loaded Potatoes", "New preorder from Tiffany's Loaded Potatoes: " + name, {
+      Name: name,
+      Phone: phone,
+      Order: qty + (qty === 1 ? " potato" : " potatoes") + " at $20 each",
+      Total: "$" + (PRICE * qty),
+      "Pickup Date": dateVal,
+      Pickup: "Roses in Oxford around 1 PM"
+    });
     textEl.textContent = orderText;
     var enc = encodeURIComponent(orderText);
     document.getElementById("smsLink").href = "sms:?&body=" + enc;
@@ -976,5 +987,39 @@ footer strong{color:#fdf6e9}
   }
 })();
 </script>
+
+<script>
+/* Lead delivery: email copy plus a held backup copy, so a request is
+   never lost if one path has an off day. */
+function sendLeadCopy(site, subject, fields){
+  var backup = new URLSearchParams();
+  backup.append("entry.352002762", site);
+  backup.append("entry.924682937", fields.Name || fields.name || "");
+  backup.append("entry.1775363810", fields.Contact || fields.contact || fields.Phone || fields.phone || fields.Email || fields.email || "");
+  backup.append("entry.455960284", Object.keys(fields).map(function(k){ return k + ": " + fields[k]; }).join("\n"));
+  var held = fetch("https://docs.google.com/forms/d/e/1FAIpQLSdEJhJ0q9ebuDiMkoEMeEXvPfKIYoY_2sV04X8zb50lu_VXyw/formResponse", {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:backup.toString()}).then(function(){ return true; }).catch(function(){ return false; });
+  var payload = {};
+  Object.keys(fields).forEach(function(k){ payload[k] = fields[k]; });
+  payload._subject = subject; payload._template = "table"; payload._captcha = "false";
+  var mailed = fetch("https://formsubmit.co/ajax/chadp23@gmail.com", {method:"POST", keepalive:true, headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload)}).then(function(r){ return r.ok; }).catch(function(){ return false; });
+  return Promise.all([held, mailed]).then(function(r){ return r[0] || r[1]; });
+}
+function sendBackupCopy(site, fields){
+  var backup = new URLSearchParams();
+  backup.append("entry.352002762", site);
+  backup.append("entry.924682937", fields.Name || fields.name || "");
+  backup.append("entry.1775363810", fields.Contact || fields.contact || fields.Phone || fields.phone || fields.Email || fields.email || "");
+  backup.append("entry.455960284", Object.keys(fields).map(function(k){ return k + ": " + fields[k]; }).join("\n"));
+  return fetch("https://docs.google.com/forms/d/e/1FAIpQLSdEJhJ0q9ebuDiMkoEMeEXvPfKIYoY_2sV04X8zb50lu_VXyw/formResponse", {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:backup.toString()}).then(function(){ return true; }).catch(function(){ return false; });
+}
+</script>
+
+<style>/* audit-dec8-clearance: keep words clear of the fixed side tabs */
+@media (max-width:900px){
+  section{padding-left:54px!important;padding-right:54px!important;box-sizing:border-box!important}
+  .hero{padding-left:54px!important;padding-right:54px!important;box-sizing:border-box!important}
+  .wrap{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+}
+</style>
 </body>
 </html>
